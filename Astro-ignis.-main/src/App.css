@@ -1,3 +1,39 @@
-body{
-    margin-top: 50rem;
+/* ==================== APP LAYOUT ==================== */
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+  position: relative;
+  z-index: 1;
+}
+
+.app-main {
+  flex: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  background: rgba(10, 14, 39, 0.5);
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    flex-direction: column;
+  }
+  
+  .app-main {
+    padding: 1rem;
+  }
+}
+
+/* ==================== SCROLL SMOOTH ==================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==================== BASE TRANSITIONS ==================== */
+* {
+  transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+button, a, input, select, textarea {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }

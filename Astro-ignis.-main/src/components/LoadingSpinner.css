@@ -1,0 +1,117 @@
+/* ==================== LOADING SPINNER ==================== */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.spinner {
+  position: relative;
+  width: 80px;
+  height: 80px;
+}
+
+.spinner.spinner-sm {
+  width: 40px;
+  height: 40px;
+}
+
+.spinner.spinner-lg {
+  width: 120px;
+  height: 120px;
+}
+
+/* ==================== SPINNER RINGS ==================== */
+.spinner-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  animation: spin 2s linear infinite;
+}
+
+.spinner.spinner-sm .spinner-ring {
+  border-width: 2px;
+}
+
+.spinner.spinner-lg .spinner-ring {
+  border-width: 4px;
+}
+
+.spinner-ring:nth-child(1) {
+  border-top-color: #00d9ff;
+  border-right-color: #00d9ff;
+  animation-delay: 0s;
+}
+
+.spinner-ring:nth-child(2) {
+  border-top-color: #9d4edd;
+  border-bottom-color: #9d4edd;
+  animation-delay: -0.66s;
+}
+
+.spinner-ring:nth-child(3) {
+  border-left-color: #ff00ff;
+  border-right-color: #ff00ff;
+  animation-delay: -1.32s;
+}
+
+/* ==================== COLOR VARIANTS ==================== */
+.spinner.spinner-magenta .spinner-ring:nth-child(1),
+.spinner.spinner-magenta .spinner-ring:nth-child(3) {
+  border-top-color: #ff00ff;
+  border-right-color: #ff00ff;
+  border-left-color: #ff00ff;
+  border-bottom-color: #ff00ff;
+}
+
+.spinner.spinner-green .spinner-ring:nth-child(1) {
+  border-top-color: #00ff88;
+  border-right-color: #00ff88;
+}
+
+.spinner.spinner-green .spinner-ring:nth-child(2) {
+  border-top-color: #00ff88;
+  border-bottom-color: #00ff88;
+}
+
+.spinner.spinner-green .spinner-ring:nth-child(3) {
+  border-left-color: #00ff88;
+  border-right-color: #00ff88;
+}
+
+/* ==================== MESSAGE ==================== */
+.spinner-message {
+  color: #b0b0ff;
+  font-size: 0.95rem;
+  text-align: center;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  animation: fade-in 0.5s ease;
+}
+
+/* ==================== SIZE VARIANTS ==================== */
+.spinner-container.spinner-sm {
+  gap: 1rem;
+}
+
+.spinner-container.spinner-lg {
+  gap: 2rem;
+}
+
+.spinner-container.spinner-lg .spinner-message {
+  font-size: 1.1rem;
+}
+
+/* ==================== ANIMATION ==================== */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

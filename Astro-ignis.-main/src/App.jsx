@@ -1,4 +1,5 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import "./App.css";
 import Sidebar from "./AllComponents/Sidebar.jsx";
 import HealthComponent from "./AllComponents/HealthComponenets/HealtComponent";
 import LandingNavigationApp from "./AllComponents/NavigateComponent/NavigateComponent";
@@ -14,10 +15,9 @@ import Food from './AllComponents/FoodStorage/Food.jsx';
 export default function App() {
   return (
     <Router>
-      <div className="flex">
-        {/* Sidebar can be included here if needed */}
-
-        <div className="p-6 bg-gray-100 min-h-screen w-full">
+      <div className="app-container">
+        <Sidebar />
+        <div className="app-main">
           <Routes>
             <Route path="/" element={<Dashboard />} />
             <Route path="/equipment" element={<EquipmentComponent />} />

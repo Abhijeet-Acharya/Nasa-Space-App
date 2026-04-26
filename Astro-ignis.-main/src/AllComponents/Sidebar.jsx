@@ -1,113 +1,66 @@
 // src/AllComponents/Sidebar.jsx
-import React from 'react';
+import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
+import './Sidebar.css';
 
 const Sidebar = () => {
+  const [isOpen, setIsOpen] = useState(true);
+
+  const navigationItems = [
+    { path: '/', label: 'HOME', icon: '◆' },
+    { path: '/navigation', label: 'SPACE EXPLORE', icon: '▲' },
+    { path: '/health', label: 'HEALTH ISSUE', icon: '♡' },
+    { path: '/physico', label: 'PSYCHOLOGICAL', icon: '◯' },
+    { path: '/communication', label: 'COMMUNICATION', icon: '⚡' },
+    { path: '/equipment', label: 'EQUIPMENT', icon: '⚙' },
+    { path: '/spavenova', label: 'SPACE ANALYSIS', icon: '★' },
+    { path: '/Astrofategue', label: 'ASTRO EXPLOIS', icon: '◀' },
+    { path: '/FoodStorage', label: 'FOOD STORAGE', icon: '◉' },
+  ];
+
   return (
-    <div className="w-64 h-screen bg-gray-800 text-white flex flex-col p-4">
-      <div className="w-70 text-2xl font-bold mb-6">
-        App Dashboard
-      <nav className="flex-1">
-        <ul className="space-y-2">
-          <li>
-            <NavLink
-              to="/"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              Home
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/navigation"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              SPACE EXPLORE
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/health"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              HEALTH ISSUE
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/physico"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              PSYCHOLOGICAL
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/communication"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              COMMUNICATION
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/spavenova"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              STUDY ANALYSIS SPACE MONO
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/Astrofategue"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              ASTRO EXPLOIS
-            </NavLink>
-          </li>
-          <li>
-            <NavLink
-              to="/FoodStorage"
-              className={({ isActive }) =>
-                `block px-4 py-2 rounded-lg transition-colors duration-200 ${
-                  isActive ? "bg-gray-700 text-white" : "hover:bg-gray-700 hover:text-white text-gray-400"
-                }`
-              }
-            >
-              FOOD STORAGE
-            </NavLink>
-          </li>
+    <div className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
+      {/* Header */}
+      <div className="sidebar-header">
+        <div className="logo">
+          <div className="logo-icon">◈</div>
+          {isOpen && <span className="logo-text">ASTRO-IGNIS</span>}
+        </div>
+        <button 
+          className="toggle-btn"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle sidebar"
+        >
+          {isOpen ? '‹' : '›'}
+        </button>
+      </div>
+
+      {/* Navigation */}
+      <nav className="sidebar-nav">
+        <ul className="nav-list">
+          {navigationItems.map((item) => (
+            <li key={item.path} className="nav-item">
+              <NavLink
+                to={item.path}
+                className={({ isActive }) =>
+                  `nav-link ${isActive ? 'active' : ''}`
+                }
+              >
+                <span className="nav-icon">{item.icon}</span>
+                {isOpen && <span className="nav-label">{item.label}</span>}
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
-       </div>
+
+      {/* Footer Status */}
+      <div className="sidebar-footer">
+        <div className="status-indicator">
+          <span className="status-dot"></span>
+          {isOpen && <span className="status-text">SYSTEM ONLINE</span>}
+        </div>
+      </div>
     </div>
   );
 };

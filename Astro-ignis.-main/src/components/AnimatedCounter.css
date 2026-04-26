@@ -1,0 +1,16 @@
+/* ==================== ANIMATED COUNTER STYLES ==================== */
+.animated-counter {
+  display: inline-block;
+}
+
+.counter-value {
+  font-family: 'Orbitron', 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #00d9ff, #9d4edd);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.3);
+}
