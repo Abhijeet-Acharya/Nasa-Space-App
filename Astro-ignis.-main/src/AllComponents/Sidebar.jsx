@@ -3,66 +3,60 @@ import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import './Sidebar.css';
 
-const Sidebar = () => {
+export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(true);
 
-  const navigationItems = [
+  const navItems = [
     { path: '/', label: 'HOME', icon: '◆' },
-    { path: '/navigation', label: 'SPACE EXPLORE', icon: '▲' },
-    { path: '/health', label: 'HEALTH ISSUE', icon: '♡' },
-    { path: '/physico', label: 'PSYCHOLOGICAL', icon: '◯' },
-    { path: '/communication', label: 'COMMUNICATION', icon: '⚡' },
+    { path: '/dashboard', label: 'DASHBOARD', icon: '◎' },
+    { path: '/navigation', label: 'NAVIGATION', icon: '▲' },
+    { path: '/health', label: 'HEALTH', icon: '♡' },
+    { path: '/physico', label: 'PHYSIO', icon: '◯' },
+    { path: '/communication', label: 'COMMS', icon: '⚡' },
     { path: '/equipment', label: 'EQUIPMENT', icon: '⚙' },
-    { path: '/spavenova', label: 'SPACE ANALYSIS', icon: '★' },
-    { path: '/Astrofategue', label: 'ASTRO EXPLOIS', icon: '◀' },
-    { path: '/FoodStorage', label: 'FOOD STORAGE', icon: '◉' },
+    { path: '/spavenova', label: 'ANALYSIS', icon: '★' },
+    { path: '/FoodStorage', label: 'STORAGE', icon: '◉' },
   ];
 
   return (
-    <div className={`sidebar ${isOpen ? 'open' : 'closed'}`}>
-      {/* Header */}
+    <aside className={`sidebar ${isOpen ? 'expanded' : 'collapsed'}`}>
       <div className="sidebar-header">
-        <div className="logo">
-          <div className="logo-icon">◈</div>
+        <div className="sidebar-logo">
+          <span className="logo-icon">◈</span>
           {isOpen && <span className="logo-text">ASTRO-IGNIS</span>}
         </div>
-        <button 
-          className="toggle-btn"
+        <button
+          className="sidebar-toggle"
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle sidebar"
+          aria-expanded={isOpen}
         >
-          {isOpen ? '‹' : '›'}
+          <span>{isOpen ? '‹' : '›'}</span>
         </button>
       </div>
 
-      {/* Navigation */}
-      <nav className="sidebar-nav">
-        <ul className="nav-list">
-          {navigationItems.map((item) => (
+      <nav className="sidebar-nav" role="navigation" aria-label="Main navigation">
+        <ul className="nav-items">
+          {navItems.map((item) => (
             <li key={item.path} className="nav-item">
               <NavLink
                 to={item.path}
-                className={({ isActive }) =>
-                  `nav-link ${isActive ? 'active' : ''}`
-                }
+                className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
               >
                 <span className="nav-icon">{item.icon}</span>
-                {isOpen && <span className="nav-label">{item.label}</span>}
+                {isOpen && <span className="nav-text">{item.label}</span>}
               </NavLink>
             </li>
           ))}
         </ul>
       </nav>
 
-      {/* Footer Status */}
       <div className="sidebar-footer">
-        <div className="status-indicator">
+        <div className="status">
           <span className="status-dot"></span>
-          {isOpen && <span className="status-text">SYSTEM ONLINE</span>}
+          {isOpen && <span className="status-text">ONLINE</span>}
         </div>
       </div>
-    </div>
+    </aside>
   );
-};
-
-export default Sidebar;
+}

@@ -2,38 +2,45 @@
 .app-container {
   display: flex;
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 50%, #0a0e27 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-bg-primary) 0%,
+    var(--color-bg-secondary) 50%,
+    var(--color-bg-primary) 100%
+  );
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .app-main {
   flex: 1;
-  padding: 1.5rem;
+  padding: var(--spacing-lg);
   overflow-y: auto;
-  background: rgba(10, 14, 39, 0.5);
+  background: var(--color-bg-surface);
 }
 
 @media (max-width: 768px) {
   .app-container {
     flex-direction: column;
   }
-  
+
   .app-main {
-    padding: 1rem;
+    padding: var(--spacing-md);
   }
 }
 
-/* ==================== SCROLL SMOOTH ==================== */
-html {
-  scroll-behavior: smooth;
+/* ==================== RESPONSIVE CONTAINER ==================== */
+.app-content {
+  max-width: 1600px;
+  margin: 0 auto;
 }
 
-/* ==================== BASE TRANSITIONS ==================== */
-* {
-  transition: color 0.3s ease, background-color 0.3s ease;
-}
-
-button, a, input, select, textarea {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* ==================== PAGE TITLE STYLING ==================== */
+.page-title {
+  font-family: 'Space Mono', monospace;
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: var(--spacing-lg);
+  color: var(--color-text-primary);
+  letter-spacing: 0.05em;
 }

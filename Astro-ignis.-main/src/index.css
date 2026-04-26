@@ -1,35 +1,5 @@
 @import "tailwindcss";
-@import "./styles/theme.css";
-
-/* ==================== SPACE THEME VARIABLES ==================== */
-:root {
-  /* Deep Space Colors */
-  --color-deep-space: #0a0e27;
-  --color-space-dark: #1a1f3a;
-  --color-space-medium: #2d3561;
-  
-  /* Accent Colors - Neon */
-  --color-cyan-bright: #00d9ff;
-  --color-cyan-glow: #06e1ff;
-  --color-magenta: #ff00ff;
-  --color-purple-electric: #9d4edd;
-  --color-green-neon: #00ff88;
-  --color-yellow-gold: #ffd700;
-  
-  /* Supporting Colors */
-  --color-red-danger: #ff0055;
-  --color-blue-primary: #0066ff;
-  
-  /* Shadows & Effects */
-  --shadow-glow-cyan: 0 0 20px rgba(0, 217, 255, 0.5), 0 0 40px rgba(0, 217, 255, 0.3);
-  --shadow-glow-magenta: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
-  --shadow-glow-purple: 0 0 20px rgba(157, 78, 221, 0.5), 0 0 40px rgba(157, 78, 221, 0.3);
-  --shadow-deep: 0 20px 60px rgba(0, 0, 0, 0.8);
-  --shadow-medium: 0 10px 30px rgba(0, 0, 0, 0.6);
-  
-  /* Transitions */
-  --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
-}
+@import "./styles/globals.css";
 
 /* ==================== GLOBAL BASE STYLES ==================== */
 * {
