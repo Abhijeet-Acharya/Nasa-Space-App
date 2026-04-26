@@ -1,20 +1,19 @@
-/* ==================== SIDEBAR STYLES ==================== */
 .sidebar {
   width: 280px;
   height: 100vh;
-  background: rgba(10, 14, 39, 0.8);
-  backdrop-filter: blur(15px);
-  border-right: 1px solid rgba(0, 217, 255, 0.2);
+  background: linear-gradient(180deg, rgba(5, 10, 26, 0.9) 0%, rgba(15, 20, 40, 0.85) 100%);
+  backdrop-filter: blur(20px);
+  border-right: 2px solid rgba(0, 229, 255, 0.25);
   display: flex;
   flex-direction: column;
   position: relative;
   overflow-y: auto;
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: width var(--duration-base) var(--easing-standard);
   z-index: 100;
-  box-shadow: 0 0 40px rgba(0, 217, 255, 0.1);
+  box-shadow: 10px 0 40px rgba(0, 229, 255, 0.15), inset 0 0 40px rgba(0, 229, 255, 0.05);
 }
 
-.sidebar.closed {
+.sidebar.collapsed {
   width: 80px;
 }
 
@@ -32,25 +31,25 @@
   z-index: 10;
 }
 
-.logo {
+.sidebar-logo {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--spacing-sm);
   flex: 1;
 }
 
 .logo-icon {
   font-size: 1.5rem;
-  color: #00d9ff;
-  animation: pulse-glow 2s ease-in-out infinite;
+  color: var(--color-cyan);
+  animation: pulse 2s ease-in-out infinite;
   font-weight: bold;
 }
 
 .logo-text {
-  font-family: 'Orbitron', monospace;
+  font-family: 'Space Mono', monospace;
   font-size: 0.9rem;
   font-weight: 700;
-  background: linear-gradient(135deg, #00d9ff, #9d4edd);
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-purple));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -58,44 +57,43 @@
   white-space: nowrap;
 }
 
-.toggle-btn {
+.sidebar-toggle {
   width: 36px;
   height: 36px;
   border: 1px solid rgba(0, 217, 255, 0.3);
   background: rgba(0, 217, 255, 0.05);
-  color: #00d9ff;
-  border-radius: 6px;
+  color: var(--color-cyan);
+  border-radius: var(--radius-md);
   font-size: 1.2rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all var(--duration-base) var(--easing-standard);
   flex-shrink: 0;
 }
 
-.toggle-btn:hover {
+.sidebar-toggle:hover {
   background: rgba(0, 217, 255, 0.15);
   box-shadow: 0 0 15px rgba(0, 217, 255, 0.4);
-  border-color: #00d9ff;
+  border-color: var(--color-cyan);
 }
 
-.toggle-btn:active {
+.sidebar-toggle:active {
   transform: scale(0.95);
 }
 
-/* ==================== NAVIGATION ==================== */
 .sidebar-nav {
   flex: 1;
-  padding: 1rem 0.5rem;
+  padding: var(--spacing-md) var(--spacing-sm);
   overflow-y: auto;
 }
 
-.nav-list {
+.nav-items {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--spacing-sm);
 }
 
 .nav-item {
@@ -105,17 +103,18 @@
 .nav-link {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--spacing-md);
   padding: 0.875rem 1rem;
-  color: #b0b0ff;
+  color: var(--color-text-tertiary);
   text-decoration: none;
-  border-radius: 8px;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border-radius: var(--radius-md);
+  transition: all var(--duration-base) var(--easing-standard);
   position: relative;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.05em;
   overflow: hidden;
+  border-left: 3px solid transparent;
 }
 
 .nav-link::before {
@@ -125,25 +124,38 @@
   top: 0;
   height: 100%;
   width: 3px;
-  background: linear-gradient(180deg, #00d9ff, #9d4edd);
+  background: linear-gradient(180deg, var(--color-cyan), var(--color-purple));
   transform: scaleY(0);
   transform-origin: top;
-  transition: transform 0.3s ease;
+  transition: transform var(--duration-base) ease;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 229, 255, 0.1), transparent);
+  opacity: 0;
+  transition: opacity var(--duration-base) ease;
+  pointer-events: none;
 }
 
 .nav-link:hover {
-  background: rgba(0, 217, 255, 0.1);
-  color: #00d9ff;
-  border-left: 3px solid rgba(0, 217, 255, 0.5);
-  padding-left: calc(1rem - 3px);
+  background: rgba(0, 229, 255, 0.12);
+  color: var(--color-cyan-light);
+  border-left-color: rgba(0, 229, 255, 0.6);
+  box-shadow: inset 0 0 15px rgba(0, 229, 255, 0.1);
+}
+
+.nav-link:hover::after {
+  opacity: 1;
 }
 
 .nav-link.active {
-  background: rgba(0, 217, 255, 0.15);
-  border-left: 3px solid #00d9ff;
-  padding-left: calc(1rem - 3px);
-  color: #00d9ff;
-  box-shadow: inset 0 0 20px rgba(0, 217, 255, 0.1), 0 0 20px rgba(0, 217, 255, 0.2);
+  background: rgba(0, 229, 255, 0.18);
+  border-left-color: var(--color-cyan);
+  color: var(--color-cyan-light);
+  box-shadow: inset 0 0 20px rgba(0, 229, 255, 0.15), 0 0 25px rgba(0, 229, 255, 0.25);
 }
 
 .nav-link.active::before {
@@ -157,55 +169,55 @@
   font-size: 1.1rem;
   min-width: 24px;
   flex-shrink: 0;
-  transition: all 0.3s ease;
+  transition: all var(--duration-base) ease;
 }
 
 .nav-link:hover .nav-icon {
   animation: float 2s ease-in-out infinite;
 }
 
-.nav-label {
+.nav-text {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.sidebar.closed .nav-link {
+.sidebar.collapsed .nav-link {
   justify-content: center;
   padding: 0.875rem;
 }
 
-.sidebar.closed .nav-icon {
+.sidebar.collapsed .nav-icon {
   min-width: auto;
 }
 
 /* ==================== FOOTER ==================== */
 .sidebar-footer {
-  padding: 1rem;
+  padding: var(--spacing-md);
   border-top: 1px solid rgba(0, 217, 255, 0.15);
   background: rgba(10, 14, 39, 0.9);
   position: sticky;
   bottom: 0;
 }
 
-.status-indicator {
+.status {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--spacing-sm);
   padding: 0.75rem 1rem;
   background: rgba(0, 255, 136, 0.1);
   border: 1px solid rgba(0, 255, 136, 0.3);
-  border-radius: 6px;
+  border-radius: var(--radius-md);
   font-size: 0.75rem;
   font-weight: 600;
-  color: #00ff88;
+  color: var(--color-green);
   letter-spacing: 0.05em;
 }
 
 .status-dot {
   width: 8px;
   height: 8px;
-  background: #00ff88;
+  background: var(--color-green);
   border-radius: 50%;
   animation: pulse 2s ease-in-out infinite;
   flex-shrink: 0;
@@ -217,12 +229,12 @@
   text-overflow: ellipsis;
 }
 
-.sidebar.closed .status-indicator {
+.sidebar.collapsed .status {
   justify-content: center;
   padding: 0.75rem;
 }
 
-.sidebar.closed .status-text {
+.sidebar.collapsed .status-text {
   display: none;
 }
 
