@@ -1,14 +1,28 @@
 {
-  "name": "vite-project",
+  "name": "astro-ignis",
+  "description": "NASA Space-Themed Mission Control Dashboard with Advanced UI Components",
+  "author": "NASA Astro-Ignis Team",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "type-check": "tsc --noEmit"
   },
+  "keywords": [
+    "nasa",
+    "space",
+    "dashboard",
+    "ui",
+    "react",
+    "vite",
+    "glassmorphism",
+    "neon",
+    "futuristic"
+  ],
   "dependencies": {
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -28,5 +42,9 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^16.3.0",
     "vite": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
   }
 }
