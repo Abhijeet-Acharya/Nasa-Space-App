@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Sidebar from "./AllComponents/Sidebar.jsx";
+import Welcome from "./pages/Welcome.jsx";
 import HealthComponent from "./AllComponents/HealthComponenets/HealtComponent";
 import LandingNavigationApp from "./AllComponents/NavigateComponent/NavigateComponent";
 import AdvancedDashboard from "./AllComponents/PhysicoComponent/AdvancedDashboard";
@@ -19,7 +20,8 @@ export default function App() {
         <Sidebar />
         <div className="app-main">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
+            <Route path="/" element={<Welcome />} />
+            <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/equipment" element={<EquipmentComponent />} />
             <Route path="/navigation" element={<LandingNavigationApp />} />
             <Route path="/health" element={<HealthComponent />} />
