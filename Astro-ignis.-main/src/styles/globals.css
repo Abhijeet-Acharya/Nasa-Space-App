@@ -7,35 +7,38 @@
    1. CSS CUSTOM PROPERTIES (Color System)
    ============================================================================ */
 :root {
-  /* Space Theme - Base Colors */
-  --color-bg-primary: #0a0e27;
-  --color-bg-secondary: #1a1f3a;
-  --color-bg-tertiary: #2d3561;
-  --color-bg-surface: rgba(26, 31, 58, 0.5);
+  /* Space Theme - Base Colors (Enhanced Gradient Friendly) */
+  --color-bg-primary: #050a1a;
+  --color-bg-secondary: #0f1428;
+  --color-bg-tertiary: #1a1f3a;
+  --color-bg-surface: rgba(15, 20, 40, 0.6);
   
-  /* Neon Accent Colors */
-  --color-cyan: #00d9ff;
-  --color-cyan-light: #06e1ff;
+  /* Neon Accent Colors (Brighter & More Vibrant) */
+  --color-cyan: #00e5ff;
+  --color-cyan-light: #1ff9ff;
+  --color-cyan-dark: #00b8d4;
   --color-magenta: #ff00ff;
-  --color-purple: #9d4edd;
-  --color-green: #00ff88;
+  --color-magenta-light: #ff33ff;
+  --color-purple: #a855f7;
+  --color-green: #00ff96;
   --color-gold: #ffd700;
-  --color-red: #ff0055;
+  --color-pink: #ff0088;
   --color-blue: #0066ff;
   
   /* Text Colors */
   --color-text-primary: #ffffff;
-  --color-text-secondary: #e0f4ff;
-  --color-text-tertiary: #b0b0ff;
-  --color-text-muted: #808099;
+  --color-text-secondary: #e0f7ff;
+  --color-text-tertiary: #a8c5ff;
+  --color-text-muted: #7a8ab5;
   
-  /* Shadows - Neon Glow Effects */
-  --shadow-cyan: 0 0 20px rgba(0, 217, 255, 0.5), 0 0 40px rgba(0, 217, 255, 0.25);
-  --shadow-magenta: 0 0 20px rgba(255, 0, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.25);
-  --shadow-purple: 0 0 20px rgba(157, 78, 221, 0.5), 0 0 40px rgba(157, 78, 221, 0.25);
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.8);
-  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.6);
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.4);
+  /* Enhanced Shadows - Stronger Neon Glow Effects */
+  --shadow-cyan: 0 0 15px rgba(0, 229, 255, 0.6), 0 0 30px rgba(0, 229, 255, 0.3), 0 0 60px rgba(0, 229, 255, 0.1);
+  --shadow-magenta: 0 0 15px rgba(255, 0, 255, 0.6), 0 0 30px rgba(255, 0, 255, 0.3), 0 0 60px rgba(255, 0, 255, 0.1);
+  --shadow-purple: 0 0 15px rgba(168, 85, 247, 0.6), 0 0 30px rgba(168, 85, 247, 0.3), 0 0 60px rgba(168, 85, 247, 0.1);
+  --shadow-pink: 0 0 15px rgba(255, 0, 136, 0.6), 0 0 30px rgba(255, 0, 136, 0.3), 0 0 60px rgba(255, 0, 136, 0.1);
+  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.9);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.5);
   
   /* Transitions & Animations */
   --duration-fast: 150ms;
@@ -82,7 +85,9 @@ body {
   background: linear-gradient(
     135deg,
     var(--color-bg-primary) 0%,
-    var(--color-bg-secondary) 50%,
+    var(--color-bg-secondary) 25%,
+    var(--color-bg-tertiary) 50%,
+    var(--color-bg-secondary) 75%,
     var(--color-bg-primary) 100%
   );
   color: var(--color-text-secondary);
@@ -91,9 +96,10 @@ body {
   line-height: 1.5;
   overflow-x: hidden;
   position: relative;
+  background-attachment: fixed;
 }
 
-/* Background glow effect */
+/* Enhanced background glow effects with animation */
 body::before {
   content: '';
   position: fixed;
@@ -102,11 +108,24 @@ body::before {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 80% 80%, rgba(157, 78, 221, 0.08) 0%, transparent 50%),
-    radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.05) 0%, transparent 40%);
+    radial-gradient(circle 600px at 15% 40%, rgba(0, 229, 255, 0.12) 0%, transparent 45%),
+    radial-gradient(circle 600px at 85% 75%, rgba(168, 85, 247, 0.12) 0%, transparent 45%),
+    radial-gradient(circle 500px at 50% 20%, rgba(255, 0, 136, 0.08) 0%, transparent 40%);
   pointer-events: none;
   z-index: 1;
+  animation: glow-shift 15s ease-in-out infinite;
+}
+
+/* Animated background shift */
+@keyframes glow-shift {
+  0%, 100% {
+    opacity: 0.8;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.1);
+  }
 }
 
 /* ============================================================================
@@ -249,7 +268,69 @@ a:hover {
     transform: translateY(0px);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes neon-glow-strong {
+  0%, 100% {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor, 0 0 40px currentColor;
+    filter: brightness(1);
+  }
+  50% {
+    text-shadow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 80px currentColor;
+    filter: brightness(1.3);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(0, 229, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 229, 255, 0.8), 0 0 60px rgba(0, 229, 255, 0.4);
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes ripple {
+  0% {
+    width: 0;
+    height: 0;
+    opacity: 1;
+  }
+  100% {
+    width: 300px;
+    height: 300px;
+    opacity: 0;
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
